@@ -1,7 +1,3 @@
-export type RoleTrackId = "swe" | "ai" | "platform";
-
-export type FilterTrackId = "all" | RoleTrackId;
-
 export type ThemeMode = "light" | "dark";
 
 export interface NavItem {
@@ -10,32 +6,26 @@ export interface NavItem {
   href: string;
 }
 
-export interface RoleTrackMeta {
-  id: RoleTrackId;
-  label: string;
-  shortLabel: string;
-  headline: string;
-  summary: string;
-  focusAreas: string[];
-  proofMetric: string;
+export interface EmailConfig {
+  /** Stored split so the plain address never ships as a literal in initial HTML or JS. */
+  user: string;
+  domain: string;
 }
 
-export interface SocialLinks {
-  email: string;
+export interface ResumeConfig {
+  pdfPath: string;
+  downloadFilename: string;
+  viewLabel: string;
+  downloadLabel: string;
+}
+
+export interface ProfileLinks {
   github: string;
-  githubHandle: string;
+  githubLabel: string;
   linkedin: string;
-  linkedinHandle: string;
+  linkedinLabel: string;
   medium: string;
-  resumePdfPath: string;
-  resumeWebPath: string;
-}
-
-export interface ExperienceBullet {
-  id: string;
-  text: string;
-  highlight?: string;
-  tracks: RoleTrackId[];
+  mediumLabel: string;
 }
 
 export interface ExperienceItem {
@@ -44,11 +34,15 @@ export interface ExperienceItem {
   company: string;
   period: string;
   location: string;
-  bullets: ExperienceBullet[];
+  outcomePills: string[];
+  visibleBullets: string[];
+  extraBullets?: string[];
+  extraToggleLabel?: string;
+  stack: string[];
 }
 
 export interface ProjectLink {
-  label: "GitHub" | "Live Demo" | "Write-up";
+  label: "GitHub" | "Demo" | "Write-up";
   href: string;
 }
 
@@ -57,93 +51,47 @@ export interface ProjectItem {
   title: string;
   subtitle?: string;
   summary: string;
+  details?: string;
+  detailsLabel?: string;
+  outcomePills: string[];
   stack: string[];
-  highlights: string[];
-  tracks: RoleTrackId[];
   scopeBadge?: string;
   links: ProjectLink[];
-}
-
-export interface PublicationItem {
-  id: string;
-  title: string;
-  venue: string;
-  kind: "Technical Article" | "Conference Paper";
-  href: string;
-  tracks: RoleTrackId[];
-}
-
-export interface SkillItem {
-  name: string;
-  tracks: RoleTrackId[];
-}
-
-export interface SkillCategory {
-  id: string;
-  label: string;
-  items: SkillItem[];
-}
-
-export interface EducationItem {
-  id: string;
-  institution: string;
-  degree: string;
-  period: string;
-  location: string;
-  detail?: string;
-}
-
-export interface CertificationItem {
-  id: string;
-  name: string;
-  issuer: string;
-}
-
-export interface SectionCopy {
-  eyebrow: string;
-  title: string;
-  description?: string;
 }
 
 export interface PortfolioData {
   name: string;
   initials: string;
+  avatarPath: string;
+  avatarAlt: string;
   location: string;
-  currentContext: string;
-  positioningLine: string;
-  summary: string;
-  links: SocialLinks;
+  intro: string;
+  firstPersonNote: string;
+  domainTags: string[];
+  credentialsLine: string;
+  email: EmailConfig;
+  resume: ResumeConfig;
+  profiles: ProfileLinks;
   nav: NavItem[];
   labels: {
-    allRoles: string;
-    filterLabel: string;
-    filterHint: string;
-    resumeCta: string;
-    resumePrintView: string;
+    skipToContent: string;
     copyEmail: string;
-    copiedEmail: string;
-    backToPortfolio: string;
-    printResume: string;
-    resumeBannerNote: string;
-    moreOnMedium: string;
-    showAllProjects: string;
-    clearFilter: string;
-    certificationsTitle: string;
-    footerNote: string;
+    emailCopied: string;
+    copyFailed: string;
+    revealEmail: string;
+    hideEmail: string;
+    switchToLight: string;
+    switchToDark: string;
+    experienceHeading: string;
+    projectsHeading: string;
+    currentlyTitle: string;
+    openToTitle: string;
+    footerMeta: string;
   };
-  sections: {
-    pillars: SectionCopy;
-    experience: SectionCopy;
-    projects: SectionCopy;
-    skills: SectionCopy;
-    writing: SectionCopy;
-    education: SectionCopy;
-  };
-  tracks: RoleTrackMeta[];
   experience: ExperienceItem[];
   projects: ProjectItem[];
-  skills: SkillCategory[];
-  writing: PublicationItem[];
-  education: EducationItem[];
-  certifications: CertificationItem[];
+  footer: {
+    currentlyBody: string;
+    openToBody: string;
+  };
 }

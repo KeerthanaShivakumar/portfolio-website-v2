@@ -1,131 +1,103 @@
-import type {
-  ExperienceBullet,
-  ExperienceItem,
-  FilterTrackId,
-  SectionCopy,
-} from "../types/portfolio";
-import { TrackBadge } from "./TrackBadge";
+import type { ExperienceItem } from "../types/portfolio";
+import { ChevronDownIcon } from "./Icons";
 
 interface ExperienceSectionProps {
-  section: SectionCopy;
+  heading: string;
   items: ExperienceItem[];
-  activeTrack: FilterTrackId;
 }
 
-function orderBullets(
-  bullets: ExperienceBullet[],
-  activeTrack: FilterTrackId,
-): ExperienceBullet[] {
-  if (activeTrack === "all") {
-    return bullets;
-  }
-  const matching = bullets.filter((bullet) =>
-    bullet.tracks.includes(activeTrack),
-  );
-  const secondary = bullets.filter(
-    (bullet) => !bullet.tracks.includes(activeTrack),
-  );
-  return [...matching, ...secondary];
-}
-
-export function ExperienceSection({
-  section,
-  items,
-  activeTrack,
-}: ExperienceSectionProps) {
+export function ExperienceSection({ heading, items }: ExperienceSectionProps) {
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
       className="border-b border-line"
     >
-      <div className="mx-auto max-w-content px-5 py-14 sm:px-8 sm:py-16">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
-            {section.eyebrow}
-          </p>
-          <h2
-            id="experience-heading"
-            className="mt-1.5 text-2xl font-semibold tracking-tight text-ink sm:text-[28px]"
-          >
-            {section.title}
-          </h2>
-          {section.description ? (
-            <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
-              {section.description}
-            </p>
-          ) : null}
-        </div>
+      <div className="mx-auto max-w-content px-5 py-6 sm:px-6 sm:py-7">
+        <h2
+          id="experience-heading"
+          className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted"
+        >
+          {heading}
+        </h2>
 
-        <div className="mt-10 space-y-10 border-l border-line pl-6 sm:pl-8">
-          {items.map((role) => {
-            const orderedBullets = orderBullets(role.bullets, activeTrack);
-
-            return (
-              <article key={role.id} className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-canvas sm:-left-[37px]"
-                />
-
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-tight text-ink">
-                      {role.role}
-                    </h3>
-                    <p className="text-sm font-medium text-ink-secondary">
-                      {role.company}
-                      <span className="mx-2 text-line-strong">·</span>
-                      <span className="font-normal text-ink-muted">
-                        {role.location}
-                      </span>
-                    </p>
-                  </div>
-                  <p className="font-mono text-xs text-ink-muted tabular-nums whitespace-nowrap">
-                    {role.period}
-                  </p>
+        <div className="mt-4 divide-y divide-line">
+          {items.map((item) => (
+            <article key={item.id} className="py-4 first:pt-0 last:pb-0">
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <h3 className="text-[15px] font-semibold tracking-tight text-ink">
+                    {item.role}
+                  </h3>
+                  <span className="text-sm text-ink-secondary">
+                    {item.company}
+                  </span>
                 </div>
+                <p className="font-mono text-[11px] text-ink-muted tabular-nums whitespace-nowrap">
+                  {item.period} · {item.location}
+                </p>
+              </div>
 
-                <ul className="mt-5 space-y-3.5">
-                  {orderedBullets.map((bullet) => {
-                    const isMatch =
-                      activeTrack === "all" ||
-                      bullet.tracks.includes(activeTrack);
-
-                    return (
-                      <li
-                        key={bullet.id}
-                        className={`rounded-md border px-4 py-3 surface-transition ${
-                          isMatch && activeTrack !== "all"
-                            ? "border-accent/40 bg-surface"
-                            : "border-line bg-surface"
-                        } ${
-                          isMatch
-                            ? "opacity-100"
-                            : "opacity-55 hover:opacity-100"
-                        }`}
-                      >
-                        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                          <p className="text-sm leading-relaxed text-ink-secondary">
-                            {bullet.text}
-                          </p>
-                          <div className="flex shrink-0 flex-wrap gap-1.5 sm:justify-end">
-                            {bullet.tracks.map((trackId) => (
-                              <TrackBadge
-                                key={trackId}
-                                track={trackId}
-                                emphasized={activeTrack === trackId}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      </li>
-                    );
-                  })}
+              {item.outcomePills.length > 0 ? (
+                <ul className="mt-2 flex flex-wrap gap-1.5">
+                  {item.outcomePills.map((pill) => (
+                    <li
+                      key={pill}
+                      className="inline-flex items-center rounded border border-accent-border bg-accent-subtle px-2 py-0.5 font-mono text-[11px] font-medium text-accent tabular-nums"
+                    >
+                      {pill}
+                    </li>
+                  ))}
                 </ul>
-              </article>
-            );
-          })}
+              ) : null}
+
+              <ul className="mt-2.5 space-y-1.5 text-[13.5px] leading-relaxed text-ink-secondary">
+                {item.visibleBullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-line-strong"
+                    />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {item.extraBullets && item.extraBullets.length > 0 ? (
+                <details className="mt-2 pl-3.5">
+                  <summary className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] text-ink-muted hover:text-accent surface-transition">
+                    <span>{item.extraToggleLabel ?? "More details"}</span>
+                    <ChevronDownIcon className="disclosure-chevron h-3 w-3 surface-transition" />
+                  </summary>
+                  <ul className="mt-1.5 space-y-1 text-[13px] leading-relaxed text-ink-secondary">
+                    {item.extraBullets.map((extra) => (
+                      <li key={extra} className="flex items-start gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[8px] h-1 w-1 shrink-0 rounded-full bg-accent"
+                        />
+                        <span>{extra}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
+
+              <ul
+                aria-label={`${item.role} stack`}
+                className="mt-3 flex flex-wrap gap-1.5"
+              >
+                {item.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="inline-flex items-center rounded bg-elevated px-1.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -21,24 +21,8 @@ export default {
           DEFAULT: "var(--accent-primary)",
           hover: "var(--accent-hover)",
           subtle: "var(--accent-subtle)",
+          border: "var(--accent-border)",
           ink: "var(--accent-ink)",
-        },
-        track: {
-          swe: {
-            bg: "var(--track-swe-bg)",
-            fg: "var(--track-swe-fg)",
-            border: "var(--track-swe-border)",
-          },
-          ai: {
-            bg: "var(--track-ai-bg)",
-            fg: "var(--track-ai-fg)",
-            border: "var(--track-ai-border)",
-          },
-          platform: {
-            bg: "var(--track-platform-bg)",
-            fg: "var(--track-platform-fg)",
-            border: "var(--track-platform-border)",
-          },
         },
       },
       fontFamily: {
@@ -62,7 +46,7 @@ export default {
         ],
       },
       maxWidth: {
-        content: "68rem",
+        content: "48rem",
       },
       transitionTimingFunction: {
         editorial: "cubic-bezier(0.2, 0, 0, 1)",

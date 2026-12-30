@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0F5C6E" />
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#FAF9F6" stroke-opacity="0.16" stroke-width="2" />
+  <rect width="64" height="64" rx="14" fill="#1B5E5A" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#FAF8F4" stroke-opacity="0.18" stroke-width="2" />
   <text
     x="50%"
     y="53%"
     dominant-baseline="middle"
     text-anchor="middle"
-    fill="#FAF9F6"
+    fill="#FAF8F4"
     font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
     font-size="26"
     font-weight="700"
